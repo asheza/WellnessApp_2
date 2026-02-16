@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Module4.RecommendationsPage"
+             Title="Recommendations"
+             Padding="16"
+             NavigationPage.HasNavigationBar="False">
+
+    <VerticalStackLayout Spacing="16">
+
+        <Frame CornerRadius="16" Padding="16" HasShadow="True">
+            <VerticalStackLayout Spacing="10">
+                <Label x:Name="HeaderLabel"
+                       Text="Recommendations"
+                       FontSize="18"
+                       FontAttributes="Bold" />
+                <Label x:Name="RecommendationLabel"
+                       Text=""
+                       LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Back to Results"
+                Clicked="OnBackToResultsClicked"
+                HeightRequest="50" />
+
+        <Button Text="Back to Inputs"
+                Clicked="OnBackToInputsClicked"
+                HeightRequest="50" />
+
+    </VerticalStackLayout>
+    
+</ContentPage>

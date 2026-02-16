@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="Module4.WellnessApp"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Daily Wellness Score"
+             Padding="16">
+    
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16">
+           
+            <Label Text="Daily Wellness Score"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+         
+            <Label Text="Select Gender"
+                   FontSize="16"
+                   FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="12">
+             
+                <Border x:Name="MaleBorder"
+                        Grid.Column="0"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="LightGray"
+                        BackgroundColor="Transparent"
+                        Padding="10"
+                        HorizontalOptions="Fill">
+                    
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Image Source="male.png"
+                               HeightRequest="120"
+                               Aspect="AspectFit" />
+                        <Label Text="Male" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnGenderTapped"
+                                              CommandParameter="Male" />
+                    </Border.GestureRecognizers>
+                </Border>
+               
+                <Border x:Name="FemaleBorder"
+                        Grid.Column="1"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="LightGray"
+                        BackgroundColor="Transparent"
+                        Padding="10"
+                        HorizontalOptions="Fill">
+                    
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Image Source="female.png"
+                               HeightRequest="120"
+                               Aspect="AspectFit" />
+                        <Label Text="Female" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnGenderTapped"
+                                              CommandParameter="Female" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+            </Grid>
+           
+            <Frame CornerRadius="14" Padding="14" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout>
+                        <Label Text="Sleep Hours (last night) " FontAttributes="Bold" />
+                        <Label x:Name="SleepValueLabel"
+                               HorizontalOptions="EndAndExpand"
+                               Text="7.0 h" />
+                    </HorizontalStackLayout>
+
+                    <Slider x:Name="SleepSlider"
+                            Minimum="0"
+                            Maximum="12"
+                            Value="7"
+                            ValueChanged="OnAnySliderChanged" />
+                </VerticalStackLayout>
+            </Frame>
+            
+            <Frame CornerRadius="14" Padding="14" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout>
+                        <Label Text="Stress Level " FontAttributes="Bold" />
+                        <Label x:Name="StressValueLabel"
+                               HorizontalOptions="EndAndExpand"
+                               Text="4" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="0 = very calm, 10 = very stressed"
+                           FontSize="12"
+                           Opacity="0.7" />
+
+                    <Slider x:Name="StressSlider"
+                            Minimum="0"
+                            Maximum="10"
+                            Value="4"
+                            ValueChanged="OnAnySliderChanged" />
+                </VerticalStackLayout>
+            </Frame>
+            
+            <Frame CornerRadius="14" Padding="14" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout>
+                        <Label Text="Activity Minutes (today) " FontAttributes="Bold" />
+                        <Label x:Name="ActivityValueLabel"
+                               HorizontalOptions="EndAndExpand"
+                               Text="30 min" />
+                    </HorizontalStackLayout>
+
+                    <Slider x:Name="ActivitySlider"
+                            Minimum="0"
+                            Maximum="120"
+                            Value="30"
+                            ValueChanged="OnAnySliderChanged" />
+                </VerticalStackLayout>
+            </Frame>            
+            
+            <Button Text="Click to see Results :)"
+                    Clicked="OnNextClicked"
+                    HeightRequest="50" />
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
